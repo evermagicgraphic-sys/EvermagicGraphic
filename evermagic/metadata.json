@@ -1,0 +1,6 @@
+{
+  "name": "Evermagic Graphic",
+  "description": "Premium landing page for Evermagic Graphic, an industrial printing and manufacturing firm featuring an interactive 3D print visualization experience.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
