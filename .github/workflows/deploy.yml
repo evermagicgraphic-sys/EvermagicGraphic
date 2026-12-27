@@ -1,31 +1,52 @@
-name: Deploy website
+
+name: Deploy Evermagic Graphic
+
 on:
   push:
-    branches: [main]
+    branches:
+      - main
   workflow_dispatch:
+
 permissions:
   contents: read
   pages: write
   id-token: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-node@v6
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm ci
-      - run: npm run build
-      - uses: actions/upload-pages-artifact@v4
+
+      - name: Install Dependencies
+        working-directory: ./evermagic
+        run: npm ci
+
+      - name: Build 3D Website
+        working-directory: ./evermagic
+        run: npm run build
+
+      - name: Upload Website
+        uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: ./evermagic/dist
+
   deploy:
     needs: build
     runs-on: ubuntu-latest
+
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
+
     steps:
-      - id: deployment
+      - name: Deploy Website
+        id: deployment
         uses: actions/deploy-pages@v4
